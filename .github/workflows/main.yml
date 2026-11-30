@@ -35,7 +35,6 @@ jobs:
     steps:
       - uses: cyber-dojo/harden-runner@main
       - uses: cyber-dojo/pinned-checkout@main
-      - uses: cyber-dojo/setup-kosli-cli@main
 
       - name: Prepare outputs for workflow jobs
         id: vars
@@ -55,33 +54,15 @@ jobs:
             echo "kosli_trail=${KOSLI_TRAIL}"
           } >> ${GITHUB_OUTPUT}
 
-      # This is currently the Kosli live-docs example target for the create-flow command.
-      - name: Create Kosli Flow
-        if: github.ref == 'refs/heads/main'
-        run:
-          kosli create flow "${KOSLI_FLOW}"
-            --description="Test runner"
-            --template-file=.kosli.yml
-
-      - name: Tag Kosli Flow
-        if: github.ref == 'refs/heads/main'
-        run:
-          kosli tag flow "${KOSLI_FLOW}"
-            --set env=${KOSLI_AWS_BETA}
-            --set kind=build
-            --set ci=github
-            --set repo_url=${{ github.server_url }}/${{ github.repository }}
-
       - name: Begin Kosli Trail
-        if: github.ref == 'refs/heads/main'
-        run:
-          kosli begin trail "${KOSLI_TRAIL}"
-
-      - name: Write Trail URL to GitHub Step Summary
-        if: github.ref == 'refs/heads/main'
-        run: |
-          url="https://app.kosli.com/${KOSLI_ORG}/flows/${KOSLI_FLOW}/trails/${KOSLI_TRAIL}"
-          echo "[Kosli Trail](${url})" > "${GITHUB_STEP_SUMMARY}"
+        uses: cyber-dojo/kosli-begin-trail@main
+        with:
+          flow_description: "Test runner"
+          flow_tags: |
+            env=${{ env.KOSLI_AWS_BETA }}
+            kind=build
+            ci=github
+            repo_url=${{ github.server_url }}/${{ github.repository }}
 
 
   pull-request:
