@@ -93,10 +93,10 @@ class ContainerPropertiesTest < TestBase
   ) do
     set_context
     cyber_dojo_sh = [
-      "env | grep HOME                   > #{sandbox_dir}/env.var.home_dir",
-      "env | grep CYBER_DOJO_IMAGE_NAME  > #{sandbox_dir}/env.var.image_name",
-      "env | grep CYBER_DOJO_ID          > #{sandbox_dir}/env.var.id",
-      "env | grep CYBER_DOJO_SANDBOX     > #{sandbox_dir}/env.var.sandbox"
+      "env | grep '^HOME='                  > #{sandbox_dir}/env.var.home_dir",
+      "env | grep '^CYBER_DOJO_IMAGE_NAME=' > #{sandbox_dir}/env.var.image_name",
+      "env | grep '^CYBER_DOJO_ID='         > #{sandbox_dir}/env.var.id",
+      "env | grep '^CYBER_DOJO_SANDBOX='    > #{sandbox_dir}/env.var.sandbox"
     ].join(' && ')
 
     assert_cyber_dojo_sh(cyber_dojo_sh)

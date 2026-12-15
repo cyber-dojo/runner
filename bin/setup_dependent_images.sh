@@ -64,7 +64,7 @@ pull_dependent_images()
           exit_non_zero
         fi
         if ! echo "${IMAGE_NAMES}" | grep "${image_name}" ; then
-          docker pull --platform linux/amd64 "${image_name}"
+          docker pull "${image_name}"
         fi
       done
 }
