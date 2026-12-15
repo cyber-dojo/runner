@@ -2,7 +2,7 @@ require_relative '../test_base'
 
 class CreatedFilesTest < TestBase
 
-  test '2D1160', %w(
+  c_assert_test '2D1160', %w(
   | no file changes
   ) do
     set_context

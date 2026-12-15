@@ -3,9 +3,7 @@ require_relative 'data/display_names'
 def run
   [
     # Server-side tests
-    DisplayNames::ALPINE,
-    DisplayNames::DEBIAN,
-    DisplayNames::UBUNTU,
+    *DisplayNames.constants.map { |name| DisplayNames.const_get(name) },
     'Python, pytest', # Used in traffic-light tests
     # Client-side tests
     'VisualBasic, NUnit'

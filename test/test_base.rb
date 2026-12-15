@@ -84,7 +84,7 @@ class TestBase < Id58TestBase
   # OS specific tests
 
   def self.alpine_test(id_suffix, *lines, &block)
-    c_assert_test(id_suffix, *lines, &block)
+    ruby_approval_test(id_suffix, *lines, &block)
   end
 
   def self.debian_test(id_suffix, *lines, &block)
@@ -95,18 +95,23 @@ class TestBase < Id58TestBase
     clang_assert_test(id_suffix, *lines, &block)
   end
 
-  # Language-Test-Framework specific tests
+  # Language-Test-Framework specific tests, each on the OS its image
+  # is built on (os_image_test.rb pins that correspondence)
 
   def self.c_assert_test(id_suffix, *lines, &block)
-    define_test(:Alpine, DisplayNames::ALPINE, id_suffix, *lines, &block)
+    define_test(:Debian, DisplayNames::C_ASSERT, id_suffix, *lines, &block)
+  end
+
+  def self.ruby_approval_test(id_suffix, *lines, &block)
+    define_test(:Alpine, DisplayNames::RUBY_APPROVAL, id_suffix, *lines, &block)
   end
 
   def self.perl_testsimple_test(id_suffix, *lines, &block)
-    define_test(:Debian, DisplayNames::DEBIAN, id_suffix, *lines, &block)
+    define_test(:Debian, DisplayNames::PERL_TESTSIMPLE, id_suffix, *lines, &block)
   end
 
   def self.clang_assert_test(id_suffix, *lines, &block)
-    define_test(:Ubuntu, DisplayNames::UBUNTU, id_suffix, *lines, &block)
+    define_test(:Ubuntu, DisplayNames::CLANG_ASSERT, id_suffix, *lines, &block)
   end
 
   # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

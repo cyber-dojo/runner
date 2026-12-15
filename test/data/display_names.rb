@@ -1,12 +1,14 @@
 # frozen_string_literal: true
-# The languages-start-points manifests now report each language and
-# test-framework version in separate fields, so the display_name (the key used
-# by both the /manifests endpoint and inspect.rb, and hence the key in the
-# generated fixture test/data/languages_start_points.manifests.json) no longer
-# embeds the version. These constants are those de-versioned fixture keys,
-# looked up in test_base.rb.
+# The display_names of the start-points the tests run, as the
+# languages-start-points manifests key them (and hence as the generated
+# fixture test/data/languages_start_points.manifests.json keys them).
+# The manifests report versions in separate fields, so these keys carry
+# none. Each constant names a start-point, not an OS: which OS an image
+# is built on is mapped in test_base.rb and pinned by os_image_test.rb.
+# test/dependent_display_names.rb lists every constant here.
 module DisplayNames
-  ALPINE = 'C (gcc), assert'
-  DEBIAN = 'Perl, Test::Simple'
-  UBUNTU = 'C (clang), assert'
+  C_ASSERT = 'C (gcc), assert'
+  RUBY_APPROVAL = 'Ruby, Approval'
+  PERL_TESTSIMPLE = 'Perl, Test::Simple'
+  CLANG_ASSERT = 'C (clang), assert'
 end
