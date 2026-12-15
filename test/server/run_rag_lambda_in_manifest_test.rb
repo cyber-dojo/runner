@@ -10,7 +10,7 @@ class RunRagLambdaInManifestTest < TestBase
   | the file out of the languages image.
   ) do
 
-    assert_equal "ghcr.io/cyber-dojo-languages/gcc_assert:4a2d3f8", image_name
+    assert_gcc_assert_image
     set_context({ logger: StdoutLoggerSpy.new })
     images.add(image_name)
 
@@ -25,7 +25,7 @@ class RunRagLambdaInManifestTest < TestBase
   | when the red-amber-green Ruby lambda in the manifest is malformed
   | a fault colour is returned
   ) do
-    assert_equal "ghcr.io/cyber-dojo-languages/gcc_assert:4a2d3f8", image_name
+    assert_gcc_assert_image
     set_context({ logger: StdoutLoggerSpy.new })
     images.add(image_name)
 
@@ -34,6 +34,16 @@ class RunRagLambdaInManifestTest < TestBase
     assert_equal 'faulty', result['outcome']
     message = "Read red-amber-green lambda from #{image_name}"
     refute logger.logged.include?(message), 'lambda still being read from image'
+  end
+
+  private
+
+  # Pins that the manifest's image is gcc_assert's, whose output
+  # alpine_c_assert_rag_lambda classifies, at whatever tag (or
+  # tag@digest) the languages start-points currently name.
+  def assert_gcc_assert_image
+    repo = 'ghcr.io/cyber-dojo-languages/gcc_assert:'
+    assert image_name.start_with?(repo), "image_name=#{image_name}"
   end
 end
 
